@@ -1,0 +1,46 @@
+{
+  "name": "merchantsonlive",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.3.5",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "doctor": "bun scripts/doctor.ts",
+    "dev": "bun scripts/workspace.ts dev",
+    "dev:web": "bun scripts/workspace.ts dev web",
+    "dev:api": "bun scripts/workspace.ts dev api",
+    "stop": "bun scripts/workspace.ts stop",
+    "stop:web": "bun scripts/workspace.ts stop web",
+    "stop:api": "bun scripts/workspace.ts stop api",
+    "check": "bun scripts/workspace.ts check",
+    "check:web": "bun scripts/workspace.ts check web",
+    "check:api": "bun scripts/workspace.ts check api",
+    "build": "bun scripts/workspace.ts build",
+    "build:web": "bun scripts/workspace.ts build web",
+    "build:api": "bun scripts/workspace.ts build api",
+    "test:probe": "bun test tests/browser/probe.spec.ts",
+    "test:acceptance": "bun scripts/workspace.ts acceptance",
+    "verify": "bun scripts/verify/run.ts",
+    "verify:pair": "bun scripts/verify/pair.ts",
+    "verify:clean": "bun scripts/verify/clean.ts"
+  },
+  "devDependencies": {
+    "@mol/contracts": "workspace:*",
+    "@playwright/test": "1.52.0",
+    "@types/bun": "1.3.14",
+    "@types/pg": "8.23.1",
+    "livekit-client": "2.26.3",
+    "livekit-server-sdk": "2.21.0",
+    "pg": "8.23.1",
+    "redis": "6.4.0",
+    "reflect-metadata": "0.2.2",
+    "socket.io-client": "4.8.4",
+    "typeorm": "1.1.4",
+    "typescript": "5.9.3",
+    "yaml": "2.9.1"
+  }
+}

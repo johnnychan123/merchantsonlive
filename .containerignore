@@ -1,0 +1,44 @@
+# Version control & specs
+.git/
+.github/
+.specify/
+specs/
+
+# Dependencies & build outputs
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+build/
+*.tsbuildinfo
+
+# Private artifacts & test reports
+.artifacts/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+
+# Private environment & secrets
+.env
+.env.*
+!.env.example
+!infra/verify.env.example
+!infra/livekit.yaml.template
+*.key
+*.pem
+*.crt
+*.p12
+*.secret
+*.secret.*
+secrets/
+
+# Container ignore & logs
+.containerignore
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

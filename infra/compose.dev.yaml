@@ -1,0 +1,58 @@
+services:
+  api:
+    image: ${MOL_DEV_API_IMAGE:-localhost/mol-dev-api:local}
+    build:
+      context: ..
+      dockerfile: infra/Containerfile
+      target: api
+    environment:
+      PORT: "3000"
+      HOST: "0.0.0.0"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "bun",
+          "-e",
+          "const r = await fetch('http://127.0.0.1:3000/api/dev/probe?checkId=00000000-0000-4000-8000-000000000000'); process.exit(r.status === 200 ? 0 : 1);",
+        ]
+      interval: 2s
+      timeout: 3s
+      retries: 25
+      start_period: 2s
+    networks:
+      - dev-internal
+
+  web:
+    image: ${MOL_DEV_WEB_IMAGE:-localhost/mol-dev-web:local}
+    build:
+      context: ..
+      dockerfile: infra/Containerfile
+      target: web
+    ports:
+      - "127.0.0.1:${WEB_PORT:-5173}:5173"
+    environment:
+      API_UPSTREAM: "http://api:3000"
+      WEB_PORT: "${WEB_PORT:-5173}"
+      BUN_CONFIG_DNS_TIME_TO_LIVE_SECONDS: "0"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "bun",
+          "-e",
+          "const r = await fetch('http://127.0.0.1:5173/'); process.exit(r.ok ? 0 : 1);",
+        ]
+      interval: 2s
+      timeout: 3s
+      retries: 25
+      start_period: 2s
+    networks:
+      - dev-internal
+    dns_opt:
+      - "timeout:1"
+      - "attempts:2"
+
+networks:
+  dev-internal:
+    driver: bridge

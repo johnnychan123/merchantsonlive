@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Test & acceptance artifacts (private, never commit)
+.artifacts/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+
+# Private environment & secrets (keep *.example and *.template)
+.env
+.env.*
+!.env.example
+!infra/*.example
+!infra/*.template
+*.key
+*.pem
+*.crt
+*.p12
+*.secret
+*.secret.*
+secrets/
+
+# Logs & temp files
+*.log
+*.tmp
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
